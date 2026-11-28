@@ -1,0 +1,42 @@
+============================================================================
+1. EXACT SYMPY RATIONAL DUAL CERTIFICATE FOR 1254/449 (~2.79287305)
+============================================================================
+[PASS] Exact identity: 898 * tau(G) <= 2508*n - 18*r2 - 152*s1 - 152*s2 <= 2508 * nu(G)
+       Dividing by 2:  449 * tau(G) <= 1254 * nu(G)
+       tau(G) <= 1254/449 * nu(G) = 2.7928730512
+       Margin below 81/29  = 0.0002303971
+       Margin below 165/59 = 0.0037371183
+
+============================================================================
+2. EXHAUSTIVE CHECK OF LEMMA 2.4 (OPPOSITE-EDGE ELIMINATION ON M_1)
+============================================================================
+[PASS] Exhaustively checked 2 valid conflicting M_1 configurations
+       (dual-verified by exact recursive solver + CP-SAT OPTIMAL; 0 violations).
+
+============================================================================
+3. EXHAUSTIVE CHECK OF LEMMA 2.5 (BLUE-EDGE CONFLICT DEGREE DICHOTOMY)
+============================================================================
+[PASS] K_3 case: 6 3-tri configs (6 isomorphic copies of unique nu=3 survivor),
+       5 4-tri extensions (1 unique nu=4 survivor forcing xw in B_M(T')),
+       4 5-tri extensions (0 survivors with nu <= 5; non-packing red coincidences allowed).
+[PASS] K_{1,3} claw case: 12 3-tri configs checked (12 isomorphic copies of unique nu=3 survivor).
+
+============================================================================
+4. EXACT 3/8 OPPOSITE-EDGE BIPARTITION PROBABILITY CHECK
+============================================================================
+[PASS] Exactly 6/16 = 3/8 bit assignments on {u, v, x, y} trigger xy.
+
+============================================================================
+5. AUDIT OF THEOREM 1.1, LEMMA 2.5, AND COVER C_{2B} ON RED-BLUE GRAPHS
+============================================================================
+  [PASS] K_3 Active Gadget       : nu=3, |M1_act|=3, ak=2, |C_1|=8, |C_2B|=5
+  [PASS] K_{1,3} Claw Gadget     : nu=3, |M1_act|=3, ak=2, |C_1|=7, |C_2B|=5
+  [PASS] 250 random red-blue graphs: 0 violations of Theorem 1.1, Lemma 2.5, or Cover C_{2B}.
+
+============================================================================
+6. DIRECT CONSTRUCTION & AUDIT OF LEMMA 4.1 (T5_NUC) ON 120 RANDOM + CONSTRUCTED GRAPHS
+============================================================================
+  [PASS] Constructed 3-page book graph: s0=0, s1+s2=1 (|C_T5| <= 3n - s0 - 2(s1+s2) verified).
+  [PASS] 120 random general graphs: 0 uncovered triangles, 0 size violations of |C_T5| <= 3n - s0 - 2(s1 + s2).
+
+ALL INDEPENDENT VERIFICATION CHECKS FOR 1254/449 PASSED WITH ZERO ERRORS!

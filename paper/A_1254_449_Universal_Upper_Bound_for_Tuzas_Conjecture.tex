@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,74,124}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={A 1254/449 Universal Upper Bound for Tuza's Conjecture via Blue-Edge Conflict Dichotomy and Surviving-Triangle Opposite-Edge Elimination},
+  pdfauthor={Sen Cao}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{A $1254/449$ Universal Upper Bound for Tuza's Conjecture via Blue-Edge Conflict Dichotomy and Surviving-Triangle Opposite-Edge Elimination}}
+\author{Sen Cao}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite simple graph $G$, let $\nu(G)$ be the maximum number of pairwise edge-disjoint triangles in $G$ and $\tau(G)$ the minimum number of edges intersecting every triangle. Tuza conjectured in 1981 that $\tau(G) \le 2\nu(G)$. Following Haxell's classic $66/23 \approx 2.869565$ bound (1999), recent progress in 2026 by Yi (\href{https://arxiv.org/abs/2608.23010}{arXiv:2608.23010}), Wang (\href{https://arxiv.org/abs/2609.13831}{arXiv:2609.13831}), and Hughes (\href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-22-000018&version=3}{PALOMAR-2026-11-22-000018}) lowered the universal upper bound to $165/59 \approx 2.796610$ and then to $81/29 \approx 2.793103$.
+
+In this paper, we prove that every finite simple graph $G$ satisfies
+\[
+  \tau(G) \le \frac{1254}{449}\nu(G) \approx 2.792873\,\nu(G),
+\]
+strictly improving both $165/59$ and $81/29$ via an elementary, self-contained proof. Our argument introduces three new ingredients: (i) a $\frac{5}{2}\nu(\mathcal{F}) - \frac{1}{2}u$ bound for every full $1$-red-$2$-blue triangle family $\mathcal{F}(H)$ (improving Wang's $\frac{8}{3}\nu - \frac{2}{3}u$) together with a \emph{Blue-Edge Conflict Degree Dichotomy} yielding an improved unmerged red-heavy transversal of size at most $(3r_0 - u) + 2r_1^{\mathrm{iso}} + \frac{5}{2}r_1^{\mathrm{act}} - \frac{1}{2}\alpha(K[M_1^{\mathrm{act}}]) + r_2$; (ii) a $3$-for-$2$ exchange eliminating all uncovered opposite edges in the book cover of $G'$ for every residual triangle with at least one surviving triangle in $\mathcal{S}_Q$, yielding $\tau(G) \le 3\nu(G) - s_0 - 2(s_1 + s_2)$; and (iii) an exact $\frac{3}{8}$ opposite-edge probability bound in the random-bipartition transversal paired with a maximum packing $Q^*$ of $(\mathcal{F}_2)_{B^*}$.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{triangle packing} in a finite simple graph $G$ is a set of pairwise edge-disjoint triangles, and a \emph{triangle transversal} is a set of edges meeting every triangle. Denote their maximum and minimum sizes by $\nu(G)$ and $\tau(G)$, respectively. In 1981, Tuza~\cite{Tuza1990} conjectured that $\tau(G) \le 2\nu(G)$ for every finite simple graph $G$, which is tight for $K_4$ and $K_5$.
+
+Haxell~\cite{Haxell1999} proved $\tau(G) \le \frac{66}{23}\nu(G) \approx 2.869565\,\nu(G)$. In 2026, Yi~\cite{Yi2026} improved this to $\frac{162+4\sqrt{3}}{59}\nu(G) \approx 2.863190\,\nu(G)$, Wang~\cite{Wang2026} established $\tau(\mathcal{F}(H)) \le \frac{8}{3}\nu(\mathcal{F}(H)) - \frac{2}{3}u$ for full $1$-red-$2$-blue triangle families and deduced $\tau(G) \le \frac{165}{59}\nu(G) \approx 2.796610\,\nu(G)$, and Hughes~\cite{Hughes2026} registered the bound $\tau(G) \le \frac{81}{29}\nu(G) \approx 2.793103\,\nu(G)$.
+
+Our main results strictly improve both the colored-family bound and the universal Tuza bound.
+
+\begin{theorem}\label{thm:colored}
+Let $H = (V, R \cup B)$ be a red-blue edge-colored finite simple graph, and let $\mathcal{F}(H)$ be the family of all triangles of $H$ with exactly one red edge and two blue edges. Let $M$ be a maximum packing in $\mathcal{F}(H)$, and let $u$ be the number of triangles in $M$ whose red edge lies in no other triangle of $\mathcal{F}(H)$. Then
+\[
+  \tau(\mathcal{F}(H)) \le \frac{5}{2}\nu(\mathcal{F}(H)) - \frac{1}{2}u.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:global}
+Every finite simple graph $G$ satisfies
+\[
+  \tau(G) \le \frac{1254}{449}\nu(G) \approx 2.79287305\,\nu(G).
+\]
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\caption{Timeline of universal upper bounds for Tuza's conjecture $\tau(G) \le c\,\nu(G)$.}
+\label{tab:progress}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference & Colored family $\tau(\mathcal{F})/\nu(\mathcal{F})$ & Universal bound $c$ & Decimal \\
+\midrule
+Haxell (1999)~\cite{Haxell1999} & --- & $66/23$ & $2.86956522$ \\
+Yi (Aug 2026)~\cite{Yi2026} & $1+\sqrt{3} \approx 2.7321$ ($2$-col.) & $(162+4\sqrt{3})/59$ & $2.86319036$ \\
+Wang (Sep 2026)~\cite{Wang2026} & $8/3 \approx 2.6667$ (full $1$R$2$B) & $165/59$ & $2.79661017$ \\
+Hughes (Nov 2026)~\cite{Hughes2026} & unmerged ($8/3$ framework) & $81/29$ & $2.79310345$ \\
+\textbf{This work (Nov 2026)} & $\mathbf{5/2 = 2.5000}$ \textbf{(full $1$R$2$B)} & $\mathbf{1254/449}$ & $\mathbf{2.79287305}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Structure of Full 1-Red-2-Blue Triangle Families}
+
+Let $H = (V, R \cup B)$ be a red-blue edge-colored finite simple graph and $\mathcal{F} = \mathcal{F}(H)$ its full $1$-red-$2$-blue triangle family. Fix a maximum packing $M$ of $\mathcal{F}$ with $|M| = p = \nu(\mathcal{F})$. Write $R(M), B(M)$ for the red and blue edges of $M$, set $R' = R \setminus R(M)$ and $B' = B \setminus B(M)$, and for each $T \in M$ write $r(T)$ for its red edge and $B_M(T)$ for its two blue edges.
+
+Let $\mathcal{F}_M = \mathcal{F}(H - B(M))$. By maximality of $M$, every $S \in \mathcal{F}_M$ has $r(S) \in R(M)$. For each $T \in M$, let $\mathcal{S}(T) = \{S \in \mathcal{F}_M : r(S) = r(T)\}$, and partition $M = M_0 \cup M_1 \cup M_2$ according to whether $|\mathcal{S}(T)| = 0$, $|\mathcal{S}(T)| = 1$, or $|\mathcal{S}(T)| \ge 2$, with sizes $r_0, r_1, r_2$. Define:
+\begin{itemize}
+  \item $H_1$: the simple graph with vertex set $B'$ and edge set $\{e_T : T \in M_1\}$, where $e_T$ joins the two blue edges of the unique surviving triangle $S_T \in \mathcal{S}(T)$.
+  \item $K$: the conflict graph on $M$, where $T_a T_b \in E(K)$ if some $Q \in \mathcal{F}$ uses one blue edge of $B_M(T_a)$, one blue edge of $B_M(T_b)$, and one red edge $r(Q) \in R'$. Partition $M_1 = M_1^{\mathrm{iso}} \cup M_1^{\mathrm{act}}$ into isolated vertices ($\deg_{K[M_1]}(T) = 0$, size $r_1^{\mathrm{iso}}$) and active vertices ($\deg_{K[M_1]}(T) \ge 1$, size $r_1^{\mathrm{act}}$).
+  \item $G_B$: the \emph{blue-edge conflict graph} on vertex set $B(M_1^{\mathrm{act}})$ (of size $2r_1^{\mathrm{act}}$), where $e f \in E(G_B)$ for $e \in B_M(T_a)$ and $f \in B_M(T_b)$ ($T_a \neq T_b \in M_1^{\mathrm{act}}$) if some $Q \in \mathcal{F}$ has edges $\{e, f, r(Q)\}$ with $r(Q) \in R'$.
+\end{itemize}
+
+\begin{lemma}[$M_2$-Isolation and $M_1$-Unique-$K_4$]\label{lem:isolation}
+Let $T = uvw \in M$ have red edge $uv$ and blue edges $uw, vw$, and let $Q \in \mathcal{F}$ use one edge of $B_M(T)$, one edge of $B'$, and one edge of $R'$.
+\begin{enumerate}
+  \item If $T \in M_2$, no such triangle $Q$ exists.
+  \item If $T \in M_1$ with unique surviving triangle $S_T = uvx_T$, then necessarily $r(Q) = wx_T \in R'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $Q$ uses $uw \in B_M(T)$, $e' \in B'$, and $r(Q) \in R'$. If any $S \in \mathcal{S}(T)$ avoids $e'$, then $(M \setminus \{T\}) \cup \{Q, S\}$ enlarges $M$. Hence $e'$ belongs to every $S \in \mathcal{S}(T)$. Distinct triangles sharing $uv$ cannot share a second edge, so $|\mathcal{S}(T)| \le 1$, proving~(1). If $T \in M_1$ with $S_T = uvx_T$, then $e'$ must be the blue edge of $S_T$ meeting $uw$, namely $ux_T$ (as $w \neq x_T$), forcing $Q = uwx_T$ and $r(Q) = wx_T$.
+\end{proof}
+
+\begin{lemma}[Complete Decoupling and {$K[M_2] = \emptyset$}]\label{lem:m2-empty}
+In $K$, there are no edges between $M_2$ and $M_1 \cup M_2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $T_a \in M_2$ and $T_b \in M_1 \cup M_2$ conflict via $Q = \{b_a, b_b, r(Q)\}$. By maximality of $M$, no pair $(S_a, S_b) \in \mathcal{S}(T_a) \times \mathcal{S}(T_b)$ is edge-disjoint. Fixing any $S_b = u_b v_b x_b \in \mathcal{S}(T_b)$, every $S_a \in \mathcal{S}(T_a)$ must contain either $u_b x_b$ or $v_b x_b$. Since $|\mathcal{S}(T_a)| \ge 2$ and triangles in $\mathcal{S}(T_a)$ are edge-disjoint outside $r(T_a) = u_a v_a$, we have $|\mathcal{S}(T_a)| = 2$, with one triangle containing $u_b x_b$ and the other containing $v_b x_b$. Both $u_b x_b$ and $v_b x_b$ must therefore meet $\{u_a, v_a\}$; since $u_b v_b = r(T_b) \neq r(T_a) = u_a v_a$ and $u_b x_b, v_b x_b \in B'$ cannot equal $u_a v_a \in R(M)$, this forces $x_b \in \{u_a, v_a\}$ (say $x_b = u_a$) and $\{u_a, v_a\} \cap \{u_b, v_b\} = \emptyset$, with all four cross-edges $\{u_a u_b, u_a v_b, v_a u_b, v_a v_b\}$ in $B'$. Since $b_a \in \{u_a w_a, v_a w_a\}$ and $b_b \in \{u_b w_b, v_b w_b\}$ share a vertex: if $w_a = w_b$, then $r(Q)$ is one of the four cross-edges in $B'$, contradicting $r(Q) \in R'$; if $w_a \in \{u_b, v_b\}$ (or $w_b \in \{u_a, v_a\}$), then $B_M(T_a) \subseteq B'$ (or $B_M(T_b) \subseteq B'$), contradicting $B(M) \cap B' = \emptyset$.
+\end{proof}
+
+\begin{lemma}[Line-Graph Inclusion]\label{lem:line-graph}
+We have $K[M_1] \subseteq L(H_1)$, and hence $\alpha'(H_1[X]) \le \alpha(K[X])$ for every $X \subseteq M_1$.
+\end{lemma}
+
+\begin{proof}
+If $T_a T_b \in E(K[M_1])$ via $Q$, then by maximality of $M$, $S_{T_a}$ and $S_{T_b}$ cannot be edge-disjoint (else $\{S_{T_a}, S_{T_b}, Q\}$ replaces $\{T_a, T_b\}$), so $e_{T_a}$ and $e_{T_b}$ share a vertex in $H_1$.
+\end{proof}
+
+\begin{lemma}[Opposite-Edge Elimination on Conflicting $M_1$ Triangles]\label{lem:opp-killer}
+If $T_a = u_a v_a w_a$ and $T_b = u_b v_b w_b$ are adjacent in $K[M_1]$ with surviving triangles $S_a = u_a v_a x_a$ and $S_b = u_b v_b x_b$, then $w_a x_a \notin R'$ (and $w_b x_b \notin R'$).
+\end{lemma}
+
+\begin{proof}
+Suppose $T_a T_b \in E(K[M_1])$ via $Q = \{b_a, b_b, r(Q)\}$ and $w_a x_a \in R'$. By Lemma~\ref{lem:line-graph}, $S_a$ and $S_b$ share a blue edge $e \in B'$; relabeling $u_a, v_a$, set $e = u_a x_a$ and $e'_a = v_a x_a \notin E(S_b)$. Then $P_2 = \{v_a w_a, e'_a, w_a x_a\} \in \mathcal{F}$.
+
+\emph{Case 1: $b_a = u_a w_a$.} In $\{S_b, Q, P_2\}$, the only possible shared edge is $r(Q) = w_a x_a$, which forces $b_b = u_a x_a = e \in B'$, contradicting $b_b \in B(M)$. Thus $\{S_b, Q, P_2\}$ replaces $\{T_a, T_b\}$, contradiction.
+
+\emph{Case 2: $b_a = v_a w_a$.} Let $z_b$ be the third vertex of $S_b$, so $r(T_b) = u_a z_b$ (with $B_M(T_b) = \{u_a w_b, z_b w_b\}$) or $r(T_b) = x_a z_b$ (with $B_M(T_b) = \{x_a w_b, z_b w_b\}$). Since $v_a \notin \{u_a, x_a, z_b\}$ and $b_a = v_a w_a$ meets $b_b \in B_M(T_b)$: if $w_a = w_b$, then either $u_a w_a \in B_M(T_a) \cap B_M(T_b)$ or $x_a w_a \in B_M(T_b) \cap R'$; if $w_b = v_a$, then either $u_a v_a \in R(M) \cap B_M(T_b)$ or $x_a v_a \in B' \cap B_M(T_b)$; if $w_a = z_b$, then either $u_a w_a \in R(M) \cap B_M(T_a)$ or $x_a w_a \in R(M) \cap R'$. Every subcase is impossible.
+\end{proof}
+
+\begin{lemma}[Blue-Edge Conflict Degree Dichotomy]\label{lem:deg-dichotomy}
+For every triangle $T = uvw \in M_1^{\mathrm{act}}$ with blue edges $uw, vw \in B_M(T)$, at least one of $uw$ and $vw$ has degree at most $1$ in $G_B$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $\deg_{G_B}(uw) \ge 2$ and $\deg_{G_B}(vw) \ge 2$. Let $Q_1, Q'_1$ be two conflict triangles using $uw$ (meeting $T_1, T'_1 \in M_1^{\mathrm{act}} \setminus \{T\}$) and $Q_2, Q'_2$ two conflict triangles using $vw$ (meeting $T_2, T'_2 \in M_1^{\mathrm{act}} \setminus \{T\}$). Since two distinct triangles sharing $uw$ have distinct red edges, $r(Q_1) \neq r(Q'_1)$ and $r(Q_2) \neq r(Q'_2)$.
+
+We first find a pair $(Q_a, Q_b) \in \{Q_1, Q'_1\} \times \{Q_2, Q'_2\}$ with $T_a \neq T_b$ and $r(Q_a) \neq r(Q_b)$. If $Q_1$ and $Q_2$ meet the same triangle $T_1 = T_2$, then their blue edges $b_1, b_2 \in B_M(T_1)$ must coincide (otherwise $\{S_T, Q_1, Q_2\}$ replaces $\{T, T_1\}$ since $r(Q_1) \neq r(Q_2)$ whenever $b_1 \neq b_2$). When $b_1 = b_2$, we have $b_1 = zw$ for some vertex $z$, so $r(Q_1) = uz \neq vz = r(Q_2)$. Moreover, $T'_1 \neq T_1$: otherwise $Q'_1$ would use the other blue edge $b'_1 \in B_M(T_1) \setminus \{zw\}$, which shares the apex of $T_1$ (either $w$ or $z$) with $zw$; if $b'_1$ met $uw$ at $u$, then either $b'_1 = uw \in B_M(T)$ or $b'_1 = uz$ with $r(T_1) = uw \in B_M(T)$, both impossible. Hence $b'_1$ meets $uw$ at $w$, giving $b'_1 = z' w$ ($z' \neq z, u, v$) and $r(Q'_1) = u z' \neq vz = r(Q_2)$, so $\{S_T, Q'_1, Q_2\}$ replaces $\{T, T_1\}$, contradiction. Symmetrically $T'_2 \neq T_1$. If $T'_1 = T'_2$, then similarly $r(Q'_2) = v z' \neq uz = r(Q_1)$ and $(Q_1, Q'_2)$ works; if $T'_1 \neq T'_2$, then among $(Q'_1, Q'_2), (Q'_1, Q_2), (Q_1, Q'_2)$ at least one pair has distinct red edges and distinct triangles.
+
+Fix such an edge-disjoint pair $Q_a = \{uw, b_a, r_a\}$ (meeting $T_a$) and $Q_b = \{vw, b_b, r_b\}$ (meeting $T_b$) with $T_a \neq T_b$ and $r_a \neq r_b$. By Lemma~\ref{lem:line-graph}, $S_T$ shares a blue edge with $S_{T_a}$ and with $S_{T_b}$. If $S_{T_a}$ and $S_{T_b}$ are edge-disjoint, then $\{S_{T_a}, S_{T_b}, Q_a, Q_b\}$ replaces $\{T, T_a, T_b\}$, contradicting maximality of $M$. Thus $S_T, S_{T_a}, S_{T_b}$ share pairwise blue edges in $B'$, forming either a triangle $K_3$ or a claw $K_{1,3}$ in $H_1$.
+
+\emph{Case 1: $S_T, S_{T_a}, S_{T_b}$ form a $K_3$ in $H_1$.}
+Then the three blue edges of $B'$ form a $3$-star $\{x y_1, x y_2, x y_3\}$ with $r(T) = y_1 y_2$, $r(T_a) = y_2 y_3$, and $r(T_b) = y_1 y_3$ (so $\{u,v\} = \{y_1, y_2\}$, say $u = y_2, v = y_1$). As detailed in Appendix~\ref{app:completeness}, the complete finite local analysis over all vertex identifications of $(w, w_a, w_b)$ shows that the \emph{unique} configuration with $\nu \le 3$ has pairwise distinct apexes $w, w_a, w_b$ outside $\{x, y_1, y_2, y_3\}$, with $Q_a = \{y_2 w, y_2 w_a, w w_a\}$ and $Q_b = \{y_1 w, y_1 w_b, w w_b\}$. Neither $y_2 w$ nor $y_1 w$ can have a second conflict meeting $T_a$ or $T_b$ (the unused blue edges $y_3 w_a, y_3 w_b$ do not meet $\{y_1, y_2, w\}$). Thus $y_2 w$ has a second conflict $Q'$ meeting a fourth triangle $T' \in M_1^{\mathrm{act}} \setminus \{T, T_a, T_b\}$, and $y_1 w$ has a second conflict $Q''$ meeting $T'' \in M_1^{\mathrm{act}} \setminus \{T, T_a, T_b\}$. By Lemma~\ref{lem:line-graph}, $S_{T'}$ shares $x y_1$ or $x y_2$ with $S_T$; the complete $4$-triangle extension analysis (Appendix~\ref{app:completeness}, allowing $r(Q')$ to coincide with existing non-packing red edges) shows that the \emph{unique} configuration with $\nu = 4$ has $S_{T'} = \{x z', x y_1, y_1 z'\}$ with $r(T') = x z'$, apex $w' = w$, $B_M(T') = \{x w, z' w\}$, and $Q' = \{y_2 w, z' w, y_2 z'\}$. Notice that $T'$ cannot also conflict with $y_1 w$ (pairing $y_1 w$ with $x w$ or $z' w$ produces $x y_1 \in B'$ or $y_1 z' \in B'$), so $T'' \neq T'$. By symmetry between $y_1$ and $y_2$, the unique $4$-triangle configuration for $T''$ forces $x w \in B_M(T'')$ as well, contradicting $B_M(T') \cap B_M(T'') = \emptyset$.
+
+\emph{Case 2: $S_T, S_{T_a}, S_{T_b}$ form a claw $K_{1,3}$ in $H_1$ centered at $e = xy \in B'$.}
+Write $S_T = x y z_0$, $S_{T_a} = x y z_1$, $S_{T_b} = x y z_2$ with $r(T) = x z_0$ (so $u = x$, $v = z_0$, $B_M(T) = \{xw, z_0 w\}$). By the finite local analysis in Appendix~\ref{app:completeness} over all red-edge orientations of $S_{T_a}, S_{T_b}$ and apex identifications $(w, w_a, w_b)$, no configuration with $\nu \le 3$ exists when $r(T_a), r(T_b)$ are both incident to $x$ or both to $y$; when $r(T_a) = x z_1$ and $r(T_b) = y z_2$, the \emph{unique} configuration with $\nu = 3$ has $w_b = w$ (shared apex), $Q_a = \{xw, x w_a, w w_a\}$, and $Q_b = \{z_0 w, z_2 w, z_0 z_2\}$.
+
+Consider a second neighbor $b' \in B_M(T')$ of $z_0 w$ in $G_B$ via $Q'$ ($T' \in M_1^{\mathrm{act}} \setminus \{T, T_b\}$):
+\begin{itemize}
+  \item If $b'$ meets $z_0 w$ at $w$ (so $T'$ has apex $w$): by Lemma~\ref{lem:line-graph}, $S_{T'}$ shares either $xy$ or $y z_0$ with $S_T = x y z_0$. In the first case $r(T')$ meets $\{x, y\}$, forcing $xw$ or $yw$ into $B_M(T')$, impossible since $xw \in B_M(T)$ and $yw \in B_M(T_b)$; in the second case $r(T')$ meets $\{y, z_0\}$, forcing $yw$ or $z_0 w$ into $B_M(T')$, impossible since $yw \in B_M(T_b)$ and $z_0 w \in B_M(T)$.
+  \item If $b'$ meets $z_0 w$ at $z_0$: if $S_{T'}$ shares $xy$ with $S_T$, then $z_0$ is the apex of $T'$ while $r(T')$ meets $\{x, y\}$, forcing $x z_0 \in R(M)$ or $y z_0 \in B'$ into $B_M(T')$, impossible. If $S_{T'}$ shares $y z_0$ with $S_T$ and $r(T') = y z_3$, then $z_0$ is the apex of $T'$, forcing $y z_0 \in B'$ into $B_M(T')$, impossible. Hence $r(T') = z_0 z_3$, $S_{T'} = \{z_0 z_3, y z_0, y z_3\}$, $b' = z_0 w'$, and $Q' = \{z_0 w, z_0 w', w w'\}$.
+\end{itemize}
+Now recall that $\deg_{G_B}(xw) \ge 2$, so $xw$ has two conflict triangles $Q_1, Q'_1$ with $r(Q_1) \neq r(Q'_1)$. Choose $Q^*_a \in \{Q_1, Q'_1\}$ (meeting $T^*_a$) such that $r(Q^*_a) \neq w w' = r(Q')$. Note that $T^*_a \neq T_b$ (pairing $xw$ with $yw$ or $z_2 w \in B_M(T_b)$ yields $xy \in B'$ or $x z_2 \in B'$), $T^*_a \neq T'$ (pairing $xw$ with $z_0 w'$ or $z_3 w' \in B_M(T')$ requires $w = z_3$ or $x = w'$, forcing $z_0 w \in R(M)$ or $x z_0 \in B_M(T')$), and $r(Q^*_a) \neq z_0 z_2 = r(Q_b)$ (since $r(Q^*_a)$ is incident to $x$ or $w$). Moreover, $S_{T^*_a}$ cannot form a $K_3$ in $H_1$ with $S_T, S_{T_b}$ because the remaining blue edges $y z_0$ and $x z_2$ do not share a vertex. Applying the unique claw characterization to $(Q^*_a, Q_b)$ forces $S_{T^*_a} = \{x z^*_1, xy, y z^*_1\}$ and $Q^*_a = \{xw, x w^*_a, w w^*_a\}$ with $w^*_a \neq w'$ (since $r(Q^*_a) \neq r(Q')$). Then $\{S_{T^*_a}, S_{T'}, Q^*_a, Q', T_b\}$ is a pairwise edge-disjoint $5$-packing replacing $\{T, T^*_a, T_b, T'\}$, contradicting maximality of $M$.
+\end{proof}
+
+\begin{lemma}[Leaf-Reduction Independent Set Bound on $G_B$ and Elementary Graph Inequality]\label{lem:gb-alpha}
+\begin{enumerate}
+  \item The blue-edge conflict graph $G_B$ satisfies
+  \[
+    \alpha(G_B) \ge \frac{1}{2}r_1^{\mathrm{act}} + \frac{1}{2}\alpha(K[M_1^{\mathrm{act}}]),
+    \qquad\text{and hence}\qquad
+    \beta(G_B) \le \frac{3}{2}r_1^{\mathrm{act}} - \frac{1}{2}\alpha(K[M_1^{\mathrm{act}}]).
+  \]
+  \item Every finite simple graph $J$ satisfies $2\beta(J) \le |E(J)| + \alpha'(J)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), by Lemma~\ref{lem:deg-dichotomy}, choose one blue edge $b_{\mathrm{low}}(T) \in B_M(T)$ of degree at most $1$ in $G_B$ from each $T \in M_1^{\mathrm{act}}$, and set $L = \{b_{\mathrm{low}}(T) : T \in M_1^{\mathrm{act}}\}$ ($|L| = r_1^{\mathrm{act}}$) and $U = B(M_1^{\mathrm{act}}) \setminus L$. Partition $L = L_{\mathrm{int}} \cup L_{\mathrm{ext}}$, where $L_{\mathrm{int}}$ consists of vertices of $L$ whose unique neighbor (if any) lies in $L$, and $L_{\mathrm{ext}}$ consists of vertices of $L$ whose unique neighbor lies in $U$. Then $L_{\mathrm{int}}$ has no edges to $U \cup L_{\mathrm{ext}}$, and $G_B[L_{\mathrm{int}}]$ has maximum degree at most $1$, so $\alpha(G_B[L_{\mathrm{int}}]) \ge \frac{1}{2}|L_{\mathrm{int}}|$.
+
+Inside $U \cup L_{\mathrm{ext}}$, let $I_{\mathrm{act}} \subseteq M_1^{\mathrm{act}}$ be a maximum independent set in $K[M_1^{\mathrm{act}}]$ of size $\alpha_{\mathrm{act}} = \alpha(K[M_1^{\mathrm{act}}])$, and set $U_I = \{b_{\mathrm{high}}(T) : T \in I_{\mathrm{act}}\} \subseteq U$ ($|U_I| = \alpha_{\mathrm{act}}$). Since $I_{\mathrm{act}}$ is independent in $K[M_1^{\mathrm{act}}]$, $U_I$ is independent in $G_B$. Let $L_2 \subseteq L_{\mathrm{ext}}$ be the vertices of $L_{\mathrm{ext}}$ with no neighbor in $U_I$, and $L_1 = L_{\mathrm{ext}} \setminus L_2$. Since every vertex of $L_{\mathrm{ext}}$ has its unique neighbor in $U$, both $U_I \cup L_2$ (size $\alpha_{\mathrm{act}} + |L_2|$) and $L_{\mathrm{ext}} = L_1 \cup L_2$ (size $|L_1| + |L_2|$) are independent sets in $G_B[U \cup L_{\mathrm{ext}}]$. Averaging gives
+\[
+  \alpha(G_B[U \cup L_{\mathrm{ext}}]) \ge \frac{1}{2}\alpha_{\mathrm{act}} + \frac{1}{2}|L_1| + |L_2| \ge \frac{1}{2}\alpha_{\mathrm{act}} + \frac{1}{2}|L_{\mathrm{ext}}|.
+\]
+Adding $\alpha(G_B[L_{\mathrm{int}}]) \ge \frac{1}{2}|L_{\mathrm{int}}|$ yields $\alpha(G_B) \ge \frac{1}{2}r_1^{\mathrm{act}} + \frac{1}{2}\alpha_{\mathrm{act}}$, and $\beta(G_B) = 2r_1^{\mathrm{act}} - \alpha(G_B) \le \frac{3}{2}r_1^{\mathrm{act}} - \frac{1}{2}\alpha_{\mathrm{act}}$.
+
+For~(2), induct on $|E(J)|$. If every vertex of $J$ has degree at most $1$, then $J$ is a matching, so $\beta(J) = |E(J)| = \alpha'(J)$ and $2\beta(J) = |E(J)| + \alpha'(J)$. Otherwise pick a vertex $v$ with $\deg_J(v) \ge 2$ and set $J' = J - v$. Then $|E(J')| \le |E(J)| - 2$, $\beta(J) \le \beta(J') + 1$, and $\alpha'(J) \ge \alpha'(J')$, so $2\beta(J) \le 2\beta(J') + 2 \le |E(J')| + \alpha'(J') + 2 \le |E(J)| + \alpha'(J)$.
+\end{proof}
+
+\section{Transversals of \texorpdfstring{$\mathcal{F}(H)$}{F(H)} and Proof of Theorem~\ref{thm:colored}}
+
+For any full $1$-red-$2$-blue triangle family $\mathcal{F}(H)$ with maximum packing $M = M_0 \cup M_1^{\mathrm{iso}} \cup M_1^{\mathrm{act}} \cup M_2$, we construct three transversals:
+
+\textbf{Transversal $C_1$ (Blue-heavy cover):} Let $V_1 \subseteq B'$ be a minimum vertex cover of $H_1$ ($|V_1| = \beta(H_1)$), and set $C_1 = B(M) \cup R(M_2) \cup V_1$. Every triangle avoiding $B(M)$ lies in $\mathcal{F}_M$ and is met by $R(M_2) \cup V_1$, so
+\begin{equation}\label{eq:C1}
+  |C_1| \le 2r_0 + 2r_1^{\mathrm{iso}} + 2r_1^{\mathrm{act}} + 3r_2 + \beta(H_1).
+\end{equation}
+
+\textbf{Transversal $C_{2A}$ (Independent-set red-heavy cover):} Let $M_0^{\mathrm{priv}} \subseteq M_0$ be the $u$ triangles with private red edge, and let $I_{\mathrm{act}}$ be a maximum independent set of $K[M_1^{\mathrm{act}}]$ ($|I_{\mathrm{act}}| = \alpha_{\mathrm{act}}$). Set
+\[
+  C_{2A} = \bigl(R(M) \setminus R(M_0^{\mathrm{priv}})\bigr) \cup B(M_0) \cup B(M_1^{\mathrm{act}} \setminus I_{\mathrm{act}}) \cup \{w_T x_T : T \in M_1^{\mathrm{iso}},\; w_T x_T \in R'\}.
+\]
+By Lemmas~\ref{lem:isolation}, \ref{lem:m2-empty}, and~\ref{lem:opp-killer}, $C_{2A}$ is a valid transversal of $\mathcal{F}$ of size
+\begin{equation}\label{eq:C2A}
+  |C_{2A}| \le (3r_0 - u) + 2r_1^{\mathrm{iso}} + 3r_1^{\mathrm{act}} - 2\alpha_{\mathrm{act}} + r_2.
+\end{equation}
+
+\textbf{Transversal $C_{2B}$ (Blue-edge vertex-cover red-heavy cover):} Replace $B(M_1^{\mathrm{act}} \setminus I_{\mathrm{act}})$ in $C_{2A}$ by a minimum vertex cover $S_B \subseteq B(M_1^{\mathrm{act}})$ of $G_B$ ($|S_B| = \beta(G_B)$):
+\[
+  C_{2B} = \bigl(R(M) \setminus R(M_0^{\mathrm{priv}})\bigr) \cup B(M_0) \cup S_B \cup \{w_T x_T : T \in M_1^{\mathrm{iso}},\; w_T x_T \in R'\}.
+\]
+Any triangle $Q \in \mathcal{F}$ with $r(Q) \in R'$ meeting $B(M_1^{\mathrm{act}})$ cannot meet $B'$ (Lemma~\ref{lem:opp-killer}), $B(M_2)$ (Lemma~\ref{lem:m2-empty}), or $B(M_1^{\mathrm{iso}})$ (by definition of $M_1^{\mathrm{iso}}$); if it meets $B(M_0)$ it is hit by $B(M_0)$, and if it uses two edges of $B(M_1^{\mathrm{act}})$ from distinct triangles it forms an edge of $G_B$ and is hit by $S_B$. Hence $C_{2B}$ is a valid transversal of $\mathcal{F}$, and by Lemma~\ref{lem:gb-alpha}(1),
+\begin{equation}\label{eq:C2B}
+  |C_{2B}| \le (3r_0 - u) + 2r_1^{\mathrm{iso}} + r_1^{\mathrm{act}} + \beta(G_B) + r_2
+  \le (3r_0 - u) + 2r_1^{\mathrm{iso}} + \frac{5}{2}r_1^{\mathrm{act}} - \frac{1}{2}\alpha_{\mathrm{act}} + r_2.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:colored}]
+Since $\beta(H_1) \le \beta(H_1[M_1^{\mathrm{iso}}]) + \beta(H_1[M_1^{\mathrm{act}}]) \le r_1^{\mathrm{iso}} + 2\alpha'(H_1[M_1^{\mathrm{act}}]) \le r_1^{\mathrm{iso}} + 2\alpha_{\mathrm{act}}$ by Lemma~\ref{lem:line-graph}, adding~\eqref{eq:C1} and~\eqref{eq:C2A} yields
+\[
+  2\tau(\mathcal{F}) \le |C_1| + |C_{2A}| \le 5r_0 - u + 5r_1^{\mathrm{iso}} + 5r_1^{\mathrm{act}} + 4r_2 \le 5\nu(\mathcal{F}) - u. \qedhere
+\]
+\end{proof}
+
+\section{Surviving-Triangle Opposite-Edge Elimination and Proof of Theorem~\ref{thm:global}}
+
+Fix a maximum packing $P$ of $G$ ($|P| = n = \nu(G)$), old edges $O = E(P)$ ($|O| = 3n$), a maximum packing $A$ of type-$1$ triangles ($|A| = a$), and $G' = G - E(A)$ with old edges $O' = O \setminus E(A)$ ($|O'| = 3n - a$). Color new edges of $G'$ red and old edges $O'$ blue, so $\mathcal{F}_2 = \mathcal{F}(G')$ is the full family of type-$2$ triangles of $G'$. Choose a packing $P'$ of $G'$ maximizing the number $b = |B^*|$ of type-$2$ triangles $B^* \subseteq P'$, and subject to this maximizing $m = |P'|$. Then $a + m \le n$ and $|B(P')| = 3m - b$.
+
+Apply Section~2 to $\mathcal{F}_2$ with maximum packing $B^*$: write $b = r_0 + r_1^{\mathrm{iso}} + r_1^{\mathrm{act}} + r_2$, $\alpha'_{\mathrm{iso}} = \alpha'(H_1[M_1^{\mathrm{iso}}])$, $\alpha'_{\mathrm{act}} = \alpha'(H_1[M_1^{\mathrm{act}}])$, $\beta_{\mathrm{iso}} = \beta(H_1[M_1^{\mathrm{iso}}])$, $\beta_{\mathrm{act}} = \beta(H_1[M_1^{\mathrm{act}}])$, $\beta_{\mathrm{tot}} = \beta(H_1)$, and $\alpha_{\mathrm{act}} = \alpha(K[M_1^{\mathrm{act}}])$. Let $Q^*$ be a maximum packing of $(\mathcal{F}_2)_{B^*}$ with $|Q^*| = q^*$.
+
+Let $\mathcal{S} = \mathcal{F}(G' - B(P')) \subseteq (\mathcal{F}_2)_{B^*}$, let $Q$ be a maximum packing of $\mathcal{S}$ ($|Q| = c \le q^*$), and partition $Q = M_0(\mathcal{S}) \cup M_1(\mathcal{S}) \cup M_2(\mathcal{S})$ according to surviving triangles in $\mathcal{S}_Q = \mathcal{F}(G' - B(P') - B(Q))$, with sizes $s_0, s_1, s_2$ ($c = s_0 + s_1 + s_2$).
+
+\begin{lemma}[Surviving-Triangle Opposite-Edge Elimination in $G'$]\label{lem:t5-nuc}
+Pair each $q \in Q$ with the unique $t_q \in B^*$ sharing its red edge $r(q)$, forming $c$ two-page books $\{t_q, q\}$ and $m - c$ one-page books ($P' \setminus \{t_q : q \in Q\}$) in $G'$. Let $C$ consist of all edges of the one-page books and the spines $\{r(q) : q \in Q\}$ of the two-page books. Then no triangle of $G'$ avoiding $C$ can be $uxy$ or $vxy$ for any two-page book $\{t_q, q\} = \{uvx, uvy\}$ with $q \in M_1(\mathcal{S}) \cup M_2(\mathcal{S})$. Consequently,
+\begin{equation}\label{eq:T5-nuc}
+  \tau(G) \le 3n - s_0 - 2s_1 - 2s_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every selection of one page from each book has $b$ type-$2$ triangles and total size $m$, so by the lexicographic choice of $P'$ it is a maximal packing in $G'$. By Wang's Book Covering Lemma~\cite[Lemma~2.2]{Wang2026}, every triangle of $G'$ avoiding $C$ is $uxy$ or $vxy$ for some two-page book $\{t_q, q\} = \{uvx, uvy\}$. Suppose $q \in M_1(\mathcal{S}) \cup M_2(\mathcal{S})$, so there exists a surviving triangle $S_q \in \mathcal{S}_Q$ with red edge $uv$ and both blue edges in $O' \setminus (B(P') \cup B(Q))$. Suppose $uxy$ is a triangle of $G'$ avoiding $C$; then $xy \notin C$.
+\begin{itemize}
+  \item \emph{Case 1: $xy$ is red (new).} Since $R(B^*) \subseteq C$, we have $xy \notin R(B^*)$. Then $uxy$ is a type-$2$ triangle with $ux \in B_M(t_q)$, $uy \in B(q)$, and $xy \notin R(B^*)$, which is edge-disjoint from $S_q$ and from $P' \setminus \{t_q\}$. Hence $(P' \setminus \{t_q\}) \cup \{S_q, uxy\}$ has $b + 1$ type-$2$ triangles, contradicting maximality of $b$.
+  \item \emph{Case 2: $xy$ is blue (old, $xy \in O'$).} Since $B(P' \setminus \{t_{q'} : q' \in Q\}) \subseteq C$ and $xy \notin B_M(t_q)$ (as $y \notin \{u, v\}$), either $xy \notin B(P')$ or $xy \in B_M(t_{q'})$ for a unique $q' \in Q \setminus \{q\}$.
+  \begin{itemize}
+    \item If $xy \notin B(P')$, then $uxy$ is a type-$3$ triangle meeting $E(P')$ only in $ux \in B_M(t_q)$ (as $uy \in B(q)$ avoids $B(P')$), and $S_q$ is a type-$2$ triangle meeting $E(P')$ only in $uv = r(t_q)$. They are edge-disjoint because $S_q \in \mathcal{S}_Q$ avoids $B(P') \cup B(Q)$ (hence avoids $ux, uy$), while $xy \notin E(S_q)$ since $\{x, y\} \cap \{u, v\} = \emptyset$. Thus $(P' \setminus \{t_q\}) \cup \{S_q, uxy\}$ has $b$ type-$2$ triangles and size $m + 1$, contradicting the choice of $P'$.
+    \item If $xy \in B_M(t_{q'})$ for $q' \in Q \setminus \{q\}$, consider the triple $\{S_q, q', uxy\}$: $S_q \in \mathcal{S}_Q$ has red edge $r(t_q)$ and blue edges outside $B(P') \cup B(Q)$; $q' \in Q$ has red edge $r(t_{q'})$ and blue edges in $B(q') \subseteq O' \setminus B(P')$; and $uxy$ is a type-$3$ triangle with edges $ux \in B_M(t_q)$, $xy \in B_M(t_{q'})$, and $uy \in B(q)$ (disjoint from $B(q')$ since $q \neq q' \in Q$). All three triangles are pairwise edge-disjoint and meet $E(P')$ only inside $E(t_q) \cup E(t_{q'})$. Hence $(P' \setminus \{t_q, t_{q'}\}) \cup \{S_q, q', uxy\}$ has the same number $b$ of type-$2$ triangles and size $m + 1$, contradicting the choice of $P'$.
+  \end{itemize}
+\end{itemize}
+Therefore, only the $s_0$ books with $q \in M_0(\mathcal{S})$ can contribute an opposite edge outside $C$. Adding $E(A)$ and using $a + m \le n$ gives a transversal of $G$ of size at most $3a + 3(m - c) + c + s_0 = 3(a+m) - 2c + s_0 \le 3n - s_0 - 2s_1 - 2s_2$.
+\end{proof}
+
+\subsection{Six Transversals and Exact Integer Dual Certificate}
+
+We assemble six transversals of $G$:
+\begin{enumerate}
+  \item \textbf{Book cover on $P$ and $A$~\cite{Haxell1999,Wang2026}:} Pairing each $t \in A$ with the unique $p_t \in P$ sharing its old edge gives $a$ two-page books and $n - a$ one-page books; taking the one-page books, spines, and at most $a$ opposite edges yields
+  \begin{equation}\label{eq:G1}
+    \tau(G) \le 3n - a.
+  \end{equation}
+  \item \textbf{Random bipartition paired with $Q^*$:} Pair each $q \in Q^*$ with the unique $t_q \in B^*$ sharing $r(q)$ to form $q^*$ two-page books and $b - q^*$ one-page books in $\mathcal{F}_2$, with $W^* = B(B^* \setminus \{t_q : q \in Q^*\})$ ($|W^*| = 2(b - q^*)$) and $N = R(B^*)$ ($|N| = b$). In a uniform random bipartition of $V(G')$, select $E(A) \cup W^*$, all non-crossing edges of $O' \setminus W^*$, and the red edge of each unmet type-$2$ triangle of $G'$ (every type-$3$ triangle has a non-crossing edge in $O'$). The expected size before adding red edges outside $N$ is $3a + 2(b - q^*) + \frac{1}{2}(3n - a - 2(b - q^*)) + \frac{1}{2}b = \frac{3}{2}n + \frac{5}{2}a + \frac{3}{2}b - q^*$.
+
+  Now suppose $T \in \mathcal{F}_2$ is unmet and has $r(T) \notin N$. Then $T$ avoids $W^* \cup N$. Because every selection of one page from each of the $q^*$ two-page books and $b - q^*$ one-page books is a packing of size $b = \nu(\mathcal{F}_2)$, $T$ cannot avoid a page from every two-page book (otherwise $T$ would extend that selection to a $(b+1)$-packing of $\mathcal{F}_2$). Hence $T$ uses one blue edge from $t_q$ and one blue edge from $q$ for some two-page book $\{t_q, q\} = \{uvx, uvy\}$, forcing $T \in \{uxy, vxy\}$ and $r(T) = xy$. Moreover, $uv$ must be private in $(\mathcal{F}_2)_{B^*}$: any $S \in (\mathcal{F}_2)_{B^*} \setminus \{uvy\}$ with $r(S) = uv$ avoids $uy$ and $B(B^*)$, so $(B^* \setminus \{uvx\}) \cup \{S, T\}$ would enlarge $B^*$. Thus $uvx \in M_1(\mathcal{F}_2)$, and by Lemma~\ref{lem:opp-killer} we have $uvx \in M_1^{\mathrm{iso}}(\mathcal{F}_2)$. Since the corresponding triangles $uvy \in Q^*$ are pairwise edge-disjoint, they form a matching in $H_1[M_1^{\mathrm{iso}}(\mathcal{F}_2)]$, so the number $h^*_{\mathrm{opp}}$ of such books with opposite red edge satisfies $h^*_{\mathrm{opp}} \le \alpha'_{\mathrm{iso}}$. Each such $xy$ is triggered only if at least one of $uxy, vxy$ has both blue edges crossing, i.e., $\mathrm{bit}(x) = \mathrm{bit}(y)$ and not $\mathrm{bit}(u) = \mathrm{bit}(v) = \mathrm{bit}(x)$, which holds for exactly $6$ of the $16$ bit assignments on $\{u,v,x,y\}$ (probability $\frac{3}{8}$). Hence
+  \begin{equation}\label{eq:G2}
+    \tau(G) \le \frac{3}{2}n + \frac{5}{2}a + \frac{3}{2}b - q^* + \frac{3}{8}h^*_{\mathrm{opp}}.
+  \end{equation}
+  \item \textbf{Random bipartition with unmerged covers $C_1$ and $C_{2B}$ of $\mathcal{F}_2$:} For any transversal $C_{\mathcal{F}_2}$ of $\mathcal{F}_2$, selecting $E(A)$, all non-crossing edges of $O'$, all crossing blue edges of $C_{\mathcal{F}_2}$, and all non-crossing red edges of $C_{\mathcal{F}_2}$ gives expected size $\frac{3}{2}n + \frac{5}{2}a + \frac{1}{2}|C_{\mathcal{F}_2}|$. Substituting~\eqref{eq:C1} and~\eqref{eq:C2B} (dropping $-u \le 0$) yields
+  \begin{align}
+    \tau(G) &\le \frac{3}{2}n + \frac{5}{2}a + r_0 + r_1^{\mathrm{iso}} + r_1^{\mathrm{act}} + \frac{3}{2}r_2 + \frac{1}{2}\beta_{\mathrm{tot}}, \label{eq:G3} \\
+    \tau(G) &\le \frac{3}{2}n + \frac{5}{2}a + \frac{3}{2}r_0 + r_1^{\mathrm{iso}} + \frac{5}{4}r_1^{\mathrm{act}} - \frac{1}{4}\alpha_{\mathrm{act}} + \frac{1}{2}r_2. \label{eq:G4}
+  \end{align}
+  \item \textbf{Surviving-triangle book cover~\eqref{eq:T5-nuc}:} $\tau(G) \le 3n - s_0 - 2s_1 - 2s_2$.
+  \item \textbf{Residual cover via $E(A) \cup B(P')$ and $C_1(\mathcal{S})$:} By maximality of $m = |P'|$, $B(P')$ meets every type-$3$ triangle of $G'$, so $E(A) \cup B(P') \cup C_1(\mathcal{S})$ covers $G$. Using $\beta(H_1(\mathcal{S})) \le s_1$ in~\eqref{eq:C1} gives
+  \begin{equation}\label{eq:G6}
+    \tau(G) \le 3n - b + 2s_0 + 3s_1 + 3s_2.
+  \end{equation}
+\end{enumerate}
+
+We also record eight elementary non-negative auxiliary inequalities:
+$r_1^{\mathrm{iso}} - \alpha'_{\mathrm{iso}} \ge 0$,
+$r_1^{\mathrm{iso}} + \alpha'_{\mathrm{iso}} - 2\beta_{\mathrm{iso}} \ge 0$ (Lemma~\ref{lem:gb-alpha}(2)),
+$r_1^{\mathrm{iso}} + r_1^{\mathrm{act}} + q^* - 2\beta_{\mathrm{tot}} \ge 0$ (Lemma~\ref{lem:gb-alpha}(2) with $\alpha'(H_1) \le q^*$),
+$2\alpha'_{\mathrm{act}} - \beta_{\mathrm{act}} \ge 0$,
+$\alpha_{\mathrm{act}} - \alpha'_{\mathrm{act}} \ge 0$ (Lemma~\ref{lem:line-graph}),
+$\beta_{\mathrm{iso}} + \beta_{\mathrm{act}} - \beta_{\mathrm{tot}} \ge 0$,
+$q^* - (s_0 + s_1 + s_2) \ge 0$, and
+$\alpha'_{\mathrm{iso}} - h^*_{\mathrm{opp}} \ge 0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+Multiply~\eqref{eq:G1}, \eqref{eq:G2}, \eqref{eq:G3}, \eqref{eq:G4}, \eqref{eq:T5-nuc}, and~\eqref{eq:G6} by the non-negative integer weights $310$, $16$, $60$, $48$, $308$, and $156$ (summing to $898$), respectively, and add the eight non-negative auxiliary inequalities with weights $9$, $3$, $12$, $6$, $12$, $6$, $4$, and $6$. Every auxiliary variable cancels or has a non-positive coefficient:
+\begin{align*}
+  a &: -310 + (16 + 60 + 48)\!\cdot\!\tfrac{5}{2} = -310 + 310 = 0, \\
+  r_0 &: 16\!\cdot\!\tfrac{3}{2} + 60 + 48\!\cdot\!\tfrac{3}{2} - 156 = 24 + 60 + 72 - 156 = 0, \\
+  r_1^{\mathrm{iso}} &: 24 + 60 + 48 - 156 + 9 + 3 + 12 = 0, \\
+  r_1^{\mathrm{act}} &: 24 + 60 + 48\!\cdot\!\tfrac{5}{4} - 156 + 12 = 156 - 156 = 0, \\
+  r_2 &: 24 + 90 + 24 - 156 = -18 \le 0, \\
+  \alpha'_{\mathrm{iso}} &: -9 + 3 + 6 = 0, \qquad \alpha'_{\mathrm{act}} : 12 - 12 = 0, \qquad \alpha_{\mathrm{act}} : -12 + 12 = 0, \\
+  \beta_{\mathrm{iso}} &: -6 + 6 = 0, \qquad \beta_{\mathrm{act}} : -6 + 6 = 0, \qquad \beta_{\mathrm{tot}} : 30 - 24 - 6 = 0, \\
+  q^* &: -16 + 12 + 4 = 0, \qquad h^*_{\mathrm{opp}} : 16\!\cdot\!\tfrac{3}{8} - 6 = 0, \\
+  s_0 &: -308 + 312 - 4 = 0, \qquad s_1, s_2 : -616 + 468 - 4 = -152 \le 0.
+\end{align*}
+The coefficient of $n$ is $310\!\cdot\!3 + (16 + 60 + 48)\!\cdot\!\tfrac{3}{2} + (308 + 156)\!\cdot\!3 = 930 + 186 + 1392 = 2508$. Thus
+\[
+  898\,\tau(G) \le 2508\,n - 18r_2 - 152s_1 - 152s_2 \le 2508\,\nu(G).
+\]
+Dividing by $2$ gives $449\,\tau(G) \le 1254\,\nu(G)$, so $\tau(G) \le \frac{1254}{449}\nu(G) \approx 2.79287305\,\nu(G)$.
+\end{proof}
+
+\appendix
+\section{Completeness of the Finite Local Case Analysis in Lemma~\ref{lem:deg-dichotomy}}\label{app:completeness}
+
+In Lemma~\ref{lem:deg-dichotomy}, each configuration consists of $k \in \{3, 4, 5\}$ distinct packing triangles $M_0 = \{T_1, \dots, T_k\} \subseteq M_1^{\mathrm{act}}$, their surviving triangles $\{S_{T_1}, \dots, S_{T_k}\}$, and conflict triangles whose red edges lie in $R'$. To contradict maximality of $M$ in an arbitrary finite simple graph $H$, it suffices to find a packing of size at least $k + 1$ in the local red-blue subgraph $H_{\mathrm{loc}}$ spanned by the edges of $M_0$, their surviving triangles, and the conflict triangles, using only edges outside $E(M \setminus M_0)$: any such $(k+1)$-packing replaces $M_0$ in $M$ without touching $M \setminus M_0$.
+
+\begin{enumerate}
+  \item \textbf{Finite vertex support.} Every triangle in $H_{\mathrm{loc}}$ is determined by the vertices of the surviving triangles together with the apexes of the $k$ triangles in $M_0$. Fixing the labeled vertices of the surviving triangles ($4$ vertices $\{x, y_1, y_2, y_3\}$ in the $K_3$ $3$-triangle case; $5$ vertices $\{x, y, z_0, z_1, z_2\}$ in the $K_{1,3}$ claw case; plus at most one new vertex per added surviving triangle in the $4$- and $5$-triangle extensions), each apex either coincides with an already-labeled vertex or is a fresh vertex outside the labeled set. Because at most $k$ apexes are introduced, at most $k$ fresh vertex labels suffice to represent every possible vertex identification pattern in an arbitrary graph $H$ up to graph isomorphism.
+  \item \textbf{Edge disjointness and red-edge coincidence.} The color partition $R \cap B = \emptyset$ and edge-disjointness of $M_0$ require that (a) $R(M_0)$ and $B(M_0)$ are disjoint and pairwise edge-disjoint across triangles of $M_0$, (b) all blue edges of surviving triangles lie in $B'$ (hence outside $R(M_0) \cup B(M_0)$), and (c) each conflict triangle's red edge lies in $R'$ (hence outside $R(M_0) \cup B_{\mathrm{loc}}$). Crucially, distinct conflict triangles are \emph{permitted} to share the same non-packing red edge in $R'$ (except where $r_a \neq r_b$ is explicitly enforced by construction).
+  \item \textbf{Exact augmentation check.} For every valid vertex-identification and edge-orientation assignment, the maximum packing size $\nu(\mathcal{F}(H_{\mathrm{loc}}))$ is computed exactly by two independent solvers in the companion script \texttt{verify\_tuza\_1254\_449.py}: a zero-dependency exact recursive branch-and-bound solver and OR-Tools CP-SAT with explicit \texttt{OPTIMAL} status verification. Any assignment with $\nu(\mathcal{F}(H_{\mathrm{loc}})) \ge k + 1$ contradicts maximality of $M$ and is eliminated.
+  \item \textbf{Exhaustive summary.}
+  \begin{itemize}
+    \item \emph{$K_3$ case ($k=3$):} All $6$ valid configurations are isomorphic copies of the unique $\nu = 3$ survivor ($w, w_a, w_b$ pairwise distinct, $Q_a = \{y_2 w, y_2 w_a, w w_a\}$, $Q_b = \{y_1 w, y_1 w_b, w w_b\}$).
+    \item \emph{$K_3$ $4$-triangle extension ($k=4$):} Allowing $r(Q')$ to coincide with $\{w w_a, w w_b\}$, exactly one valid extension has $\nu \le 4$, and it forces $x w \in B_M(T')$.
+    \item \emph{$K_3$ $5$-triangle extension ($k=5$):} Allowing $r(Q'')$ to coincide with all existing non-packing red edges, $0$ valid extensions have $\nu \le 5$.
+    \item \emph{$K_{1,3}$ claw case ($k=3$):} All $12$ valid configurations with $\nu \le 3$ are isomorphic copies of the unique mixed-orientation shared-apex configuration ($r(T_a) = x z_1$, $r(T_b) = y z_2$, $w_b = w$, $Q_a = \{xw, x w_a, w w_a\}$, $Q_b = \{z_0 w, z_2 w, z_0 z_2\}$).
+  \end{itemize}
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{Haxell1999}
+P.~E.~Haxell, \emph{Packing and covering triangles in graphs}, Discrete Mathematics \textbf{195} (1999), 251--254.
+
+\bibitem{Hughes2026}
+T.~B.~Hughes, \emph{Universal $81/29$ bound for Tuza's triangle-cover conjecture}, Palomar Registry, \href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-22-000018&version=3}{PALOMAR-2026-11-22-000018} (v3, November 2026).
+
+\bibitem{Tuza1990}
+Z.~Tuza, \emph{A conjecture on triangles of graphs}, Graphs and Combinatorics \textbf{6} (1990), 373--380.
+
+\bibitem{Wang2026}
+S.~Wang, \emph{A bound below $2.8$ for Tuza's conjecture}, \href{https://arxiv.org/abs/2609.13831}{arXiv:2609.13831} (September 2026).
+
+\bibitem{Yi2026}
+L.~Yi, \emph{An improved upper bound for Tuza's conjecture via $2$-colorable triangle families}, \href{https://arxiv.org/abs/2608.23010}{arXiv:2608.23010} (August 2026).
+
+\end{thebibliography}
+
+\end{document}
