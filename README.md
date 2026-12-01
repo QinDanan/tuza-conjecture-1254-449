@@ -2,7 +2,7 @@
 
 The preprint gives the universal bound $\tau(G) \le (1254/449)\nu(G)$ for Tuza's triangle-packing and triangle-cover problem.
 
-**Manuscript** [Read the paper](paper/A_1254_449_Universal_Upper_Bound_for_Tuzas_Conjecture.pdf) · [TeX source](paper/A_1254_449_Universal_Upper_Bound_for_Tuzas_Conjecture.tex)
+**Manuscript** [Read the paper (PDF)](paper/A_1254_449_Universal_Upper_Bound_for_Tuzas_Conjecture.pdf)
 
 **Status** Public preprint · **Archive version** v1 · 2026-11-28
 

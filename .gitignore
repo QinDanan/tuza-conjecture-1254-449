@@ -11,7 +11,13 @@
 .DS_Store
 Thumbs.db
 
-# LaTeX intermediate files. Keep PDF, TeX, BibTeX, and compiled bibliography files.
+# Private manuscript sources and build files. Keep the released PDF.
+*.[Tt][Ee][Xx]
+/paper/source/
+*.bib
+*.bbl
+*.sty
+*.cls
 *.aux
 *.blg
 *.fdb_latexmk
