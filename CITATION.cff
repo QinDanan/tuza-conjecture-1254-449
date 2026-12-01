@@ -1,30 +1,23 @@
 cff-version: 1.2.0
-message: "If you use this manuscript or verification suite, please cite the preferred work below."
-type: software
-title: "Verification Suite for A 1254/449 Universal Upper Bound for Tuza's Conjecture"
+message: Please cite the paper using the preferred citation below.
+title: A 1254/449 Universal Upper Bound for Tuza's Conjecture via Blue-Edge Conflict Dichotomy and Surviving-Triangle Opposite-Edge
+  Elimination
 authors:
-  - family-names: "Cao"
-    given-names: "Sen"
-date-released: "2026-11-29"
-version: "1.0.0"
-doi: "10.5281/zenodo.24633227"
-license: "MIT"
+- family-names: Cao
+  given-names: Sen
+repository-code: https://github.com/QinDanan/tuza-conjecture-1254-449
 keywords:
-  - "Tuza's conjecture"
-  - "triangle packing"
-  - "triangle transversal"
-  - "extremal graph theory"
-  - "combinatorics"
-  - "MSC:05C70"
-  - "MSC:05C35"
-  - "MSC:05C65"
+- Tuza's conjecture
+- triangle packing
+- triangle transversal
+- extremal graph theory
 preferred-citation:
-  type: article
-  title: "A 1254/449 Universal Upper Bound for Tuza's Conjecture via Blue-Edge Conflict Dichotomy and Surviving-Triangle Opposite-Edge Elimination"
+  type: unpublished
+  title: A 1254/449 Universal Upper Bound for Tuza's Conjecture via Blue-Edge Conflict Dichotomy and Surviving-Triangle Opposite-Edge
+    Elimination
   authors:
-    - family-names: "Cao"
-      given-names: "Sen"
+  - family-names: Cao
+    given-names: Sen
   year: 2026
-  month: 11
-  doi: "10.5281/zenodo.24633227"
-  notes: "Preprint archived on Zenodo"
+  doi: 10.5281/zenodo.24633227
+  url: https://doi.org/10.5281/zenodo.24633227
